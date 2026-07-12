@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CIS Controls v8 assessment, evidence and reporting dashboard">
+  <title>CIS Assurance | Controls Assessment</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32"><path d="M16 2.5 28 7v8.1c0 7.3-4.8 12.4-12 14.4-7.2-2-12-7.1-12-14.4V7l12-4.5Z"/><path d="m10.2 16.2 3.7 3.7 7.9-8.3"/></svg>
+        </div>
+        <div><strong>CIS Assurance</strong><span>Controls assessment</span></div>
+      </div>
+
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <button class="nav-item active" data-view="start"><span data-icon="shield"></span><span>Start</span></button>
+        <button class="nav-item" data-view="dashboard"><span data-icon="dashboard"></span><span>Dashboard</span></button>
+        <button class="nav-item" data-view="assessment"><span data-icon="clipboard"></span><span>Assessment</span><b id="navProgress">0%</b></button>
+        <button class="nav-item" data-view="evidence"><span data-icon="evidence"></span><span>Evidence &amp; KPIs</span></button>
+        <button class="nav-item" data-view="products"><span data-icon="products"></span><span>Service Products</span><b id="navProductCount">0</b></button>
+        <button class="nav-item" data-view="report"><span data-icon="report"></span><span>Report centre</span></button>
+      </nav>
+
+      <div class="sidebar-section">
+        <div class="section-label"><span>Controls</span><span id="controlCount">18</span></div>
+        <div class="control-nav" id="controlNav"></div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="save-status"><span class="status-dot"></span><span id="saveStatus">Saved locally</span></div>
+        <button class="theme-sidebar-toggle" id="themeToggle" aria-label="Enable dark mode"><span data-icon="moon"></span><span id="themeSidebarLabel">Dark</span></button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-button mobile-only" id="menuToggle" aria-label="Open navigation"><span data-icon="menu"></span></button>
+          <div class="breadcrumb"><span>Cyber assurance</span><span>/</span><strong id="breadcrumbCurrent">Start</strong></div>
+        </div>
+        <div class="topbar-actions">
+          <button class="button ghost" id="themeToggleTop" aria-label="Enable dark mode"><span data-icon="moon"></span><span class="button-label" id="themeTopLabel">Dark mode</span></button>
+          <label class="button ghost" for="importExcelInput" title="Import an assessment workbook"><span data-icon="upload"></span><span class="button-label">Import Excel</span></label>
+          <input class="visually-hidden" id="importExcelInput" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
+          <button class="button ghost" id="exportExcel"><span data-icon="excel"></span><span class="button-label">Export Excel</span></button>
+          <button class="button ghost compact-action" id="exportJson" title="Export JSON data"><span data-icon="download"></span><span class="button-label">Export JSON</span></button>
+          <button class="button primary" id="downloadPdf"><span data-icon="pdf"></span><span class="button-label">Download PDF report</span></button>
+        </div>
+      </header>
+
+      <section class="view active" id="view-start">
+        <div class="start-hero panel">
+          <div class="start-hero-copy">
+            <div class="eyebrow"><span class="live-dot"></span> CIS Controls v8.1.2 self-assessment</div>
+            <h1>Understand, evidence and improve your cyber security posture.</h1>
+            <p>This tool guides your organisation through a structured self-assessment against all 18 CIS Controls and 153 safeguards, with NCSC CAF mappings, evidence tracking, Service Product coverage and board-ready reporting.</p>
+            <div class="local-assurance-note"><span data-icon="lock"></span><div><strong>Private and entirely local</strong><p>Your assessment remains in this browser session. Save and track progress by exporting the Excel workbook, then import it later to continue the assessment.</p></div></div>
+            <div class="start-feature-grid">
+              <div><span data-icon="clipboard"></span><strong>Assess</strong><small>Score policy, implementation, automation and reporting.</small></div>
+              <div><span data-icon="evidence"></span><strong>Evidence</strong><small>Capture observations, KPIs and audit evidence.</small></div>
+              <div><span data-icon="report"></span><strong>Report</strong><small>Generate an executive PDF assessment pack.</small></div>
+            </div>
+            <button class="button primary start-button" id="startAssessment"><span data-icon="edit"></span>Start assessment</button>
+            <div class="welcome-branding">
+              <div class="branding-preview" id="startBrandingPreview"><span data-icon="image"></span><small>No branding uploaded</small></div>
+              <div><strong>Organisation branding</strong><small>Optional. Displayed throughout the assessment and report.</small><div class="welcome-branding-actions"><label class="button secondary" for="startBrandingUpload">Upload branding</label><input class="visually-hidden" id="startBrandingUpload" type="file" accept="image/png,image/jpeg,image/webp"><button class="text-button branding-remove" id="removeStartBranding" type="button" hidden>Remove</button></div></div>
+            </div>
+          </div>
+          <div class="start-visual"><span data-icon="shield" aria-hidden="true"></span><b>18</b><small>CIS Controls</small><i>153 safeguards</i><p>The CIS Controls are a prioritised set of practical cyber security safeguards. They give organisations a clear baseline for reducing common risks, identifying capability gaps, prioritising investment and demonstrating measurable improvement.</p></div>
+        </div>
+        <div class="start-profile panel" id="startProfile" hidden>
+          <div class="panel-header"><div><span class="panel-kicker">Assessment setup</span><h2>Tell us about this assessment</h2></div><span class="muted-note">These details will populate the report automatically</span></div>
+          <div class="start-form-grid">
+            <label class="field"><span>Organisation</span><input id="startOrg" data-profile-field="organisation" placeholder="Organisation name"></label>
+            <label class="field"><span>Assessment owner</span><input id="startOwner" data-profile-field="owner" placeholder="Name or responsible team"></label>
+            <label class="field"><span>Reporting period</span><input id="startPeriod" data-profile-field="period" placeholder="e.g. 2026/27 or Q1 2027"></label>
+            <label class="field"><span>Assessment start date</span><input id="startDate" data-profile-field="startDate" type="date"></label>
+          </div>
+          <div class="start-form-actions"><button class="button primary" data-go="assessment"><span data-icon="clipboard"></span>Begin CIS assessment</button><button class="button secondary" data-go="products"><span data-icon="products"></span>Set up Service Products</button></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-dashboard">
+        <div class="page-intro">
+          <div>
+            <div class="eyebrow"><span class="live-dot"></span> Live assessment overview</div>
+            <h1>Security posture dashboard</h1>
+            <p>Executive view of CIS Controls maturity, implementation coverage and evidence readiness.</p>
+          </div>
+          <div class="intro-actions">
+            <button class="button secondary" data-go="assessment"><span data-icon="edit"></span>Continue assessment</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid" id="kpiGrid"></div>
+
+        <div class="dashboard-grid">
+          <article class="panel panel-wide">
+            <div class="panel-header">
+              <div><span class="panel-kicker">Control performance</span><h2>Implementation by CIS Control</h2></div>
+              <div class="legend"><span><i class="legend-good"></i>On track</span><span><i class="legend-watch"></i>Needs focus</span></div>
+            </div>
+            <div class="chart-wrap" id="controlChart"></div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-header">
+              <div><span class="panel-kicker">Implementation groups</span><h2>Coverage by IG</h2></div>
+            </div>
+            <div class="ig-chart" id="igChart"></div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-header">
+              <div><span class="panel-kicker">Maturity model</span><h2>Five-level maturity</h2></div>
+              <div class="score-pill" id="maturityPill">0.0 / 5</div>
+            </div>
+            <div class="maturity-list" id="maturityList"></div>
+          </article>
+
+          <article class="panel panel-wide">
+            <div class="panel-header">
+              <div><span class="panel-kicker">Threat coverage</span><h2>MITRE ATT&amp;CK capability</h2></div>
+              <span class="muted-note">Derived from related control implementation</span>
+            </div>
+            <div id="attackChart"></div>
+          </article>
+
+          <article class="panel priority-panel">
+            <div class="panel-header">
+              <div><span class="panel-kicker">Action plan</span><h2>Priority gaps</h2></div>
+              <button class="text-button" data-go="assessment">View all</button>
+            </div>
+            <div id="priorityList"></div>
+          </article>
+        </div>
+
+        <div class="portfolio-heading">
+          <div><span class="panel-kicker">Service Product intelligence</span><h2>Portfolio coverage and maturity</h2><p>Live analysis of the Service Products register against CIS Controls and NCSC CAF v4.0.</p></div>
+          <button class="text-button" data-go="products">Manage products</button>
+        </div>
+
+        <div class="service-dashboard-grid">
+          <article class="panel service-distribution-panel">
+            <div class="panel-header">
+              <div><span class="panel-kicker">Mapped distribution</span><h2>Products across CIS and CAF</h2></div>
+              <span class="muted-note">One product may support several areas</span>
+            </div>
+            <div id="productDistributionCharts"></div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-header">
+              <div><span class="panel-kicker">Control assurance</span><h2>Average maturity per CIS Control</h2></div>
+              <span class="score-pill">Scale 1–5</span>
+            </div>
+            <div class="chart-wrap" id="productControlMaturityChart"></div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-header">
+              <div><span class="panel-kicker">Product assurance</span><h2>Maturity by Service Product</h2></div>
+              <span class="score-pill">Scale 1–5</span>
+            </div>
+            <div id="productMaturityChart"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" id="view-assessment">
+        <div class="page-intro compact">
+          <div><div class="eyebrow">153 safeguards · CIS Controls v8.1.2</div><h1>Assessment workspace</h1><p>Score policy, implementation, automation and reporting. Add evidence and review NCSC CAF v4.0 mappings as you go.</p></div>
+        </div>
+
+        <div class="assessment-toolbar panel">
+          <label class="search-box"><span data-icon="search"></span><input id="assessmentSearch" type="search" placeholder="Search safeguards, systems or evidence…"></label>
+          <label><span>Control</span><select id="controlFilter"></select></label>
+          <label><span>Implementation group</span><select id="igFilter"><option value="all">All groups</option><option value="1">IG1</option><option value="2">IG2</option><option value="3">IG3</option></select></label>
+          <label><span>Focus</span><select id="focusFilter"><option value="all">All safeguards</option><option value="gap">Priority gaps</option><option value="evidence">Missing evidence</option><option value="complete">Fully implemented</option></select></label>
+        </div>
+
+        <div class="control-summary panel" id="controlSummary"></div>
+        <div class="results-meta"><span id="resultCount"></span><span class="muted-note">Changes save automatically</span></div>
+        <div class="safeguard-list" id="safeguardList"></div>
+      </section>
+
+      <section class="view" id="view-evidence">
+        <div class="page-intro compact">
+          <div><div class="eyebrow">Audit readiness</div><h1>Evidence &amp; KPI register</h1><p>Review supporting evidence, ownership and measurable control outcomes in one place.</p></div>
+        </div>
+        <div class="kpi-grid evidence-kpis" id="evidenceKpis"></div>
+        <div class="panel evidence-register">
+          <div class="panel-header register-header">
+            <div><span class="panel-kicker">Evidence library</span><h2>Safeguard evidence register</h2></div>
+            <label class="search-box small"><span data-icon="search"></span><input id="evidenceSearch" type="search" placeholder="Filter evidence…"></label>
+          </div>
+          <div class="table-wrap"><table><thead><tr><th>Safeguard</th><th>Control</th><th>Evidence / observation</th><th>KPI</th><th>Readiness</th></tr></thead><tbody id="evidenceTable"></tbody></table></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-products">
+        <div class="page-intro compact">
+          <div><div class="eyebrow">Security capability portfolio</div><h1>Service Products</h1><p>Record security products and services, assess their five-level maturity, and track delivery status, ownership, and automatic alignment to CIS Controls and the NCSC CAF.</p></div>
+          <div class="intro-actions"><button class="button primary" id="addProduct"><span data-icon="plus"></span>Add service product</button></div>
+        </div>
+        <div class="kpi-grid" id="productKpis"></div>
+        <div class="panel product-toolbar">
+          <label class="search-box"><span data-icon="search"></span><input id="productSearch" type="search" placeholder="Search products, functions or teams…"></label>
+          <label><span>Capability type</span><select id="productCapabilityFilter"><option value="all">All capability types</option></select></label>
+          <label><span>Status</span><select id="productStatusFilter"><option value="all">All statuses</option></select></label>
+        </div>
+        <div class="results-meta"><span id="productResultCount"></span><span class="muted-note">Product changes save automatically</span></div>
+        <div class="product-list" id="productList"></div>
+      </section>
+
+      <section class="view" id="view-report">
+        <div class="page-intro compact">
+          <div><div class="eyebrow">Board-ready output</div><h1>Report centre</h1><p>Create a professional assessment pack from the live dashboard and detailed evidence register.</p></div>
+        </div>
+        <div class="report-layout">
+          <article class="report-preview panel" id="reportPreview"></article>
+          <aside class="report-options panel">
+            <span class="panel-kicker">Report settings</span><h2>Assessment report</h2>
+            <label class="field"><span>Organisation</span><input id="reportOrg" data-profile-field="organisation" placeholder="Organisation name"></label>
+            <label class="field"><span>Assessment owner</span><input id="reportOwner" data-profile-field="owner" placeholder="Name or team"></label>
+            <label class="field"><span>Reporting period</span><input id="reportPeriod" data-profile-field="period" placeholder="e.g. July 2026"></label>
+            <label class="field"><span>Assessment start date</span><input id="reportStartDate" data-profile-field="startDate" type="date"></label>
+            <div class="branding-upload">
+              <span>Report branding</span>
+              <div class="branding-control"><div class="branding-preview" id="brandingPreview"><span data-icon="image"></span><small>No branding uploaded</small></div><div><label class="button secondary" for="brandingUpload">Upload image</label><input class="visually-hidden" id="brandingUpload" type="file" accept="image/png,image/jpeg,image/webp"><button class="text-button branding-remove" id="removeBranding" type="button" hidden>Remove branding</button></div></div>
+              <small>Optional. Appears in the upper-right of the report header.</small>
+            </div>
+            <label class="field"><span>Executive commentary</span><textarea id="reportCommentary" rows="5" placeholder="Optional context for senior stakeholders"></textarea></label>
+            <label class="check-row"><input type="checkbox" id="includeAppendix" checked><span>Include detailed safeguard appendix</span></label>
+            <button class="button primary full" id="downloadPdfLarge"><span data-icon="pdf"></span>Generate PDF report</button>
+            <button class="button secondary full" id="printReport"><span data-icon="print"></span>Print dashboard</button>
+            <div class="report-note"><span data-icon="lock"></span><p>The assessment remains in this browser. PDF generation is performed locally.</p></div>
+          </aside>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <div class="modal-backdrop" id="resetModal" hidden>
+    <div class="modal"><div class="modal-icon"><span data-icon="warning"></span></div><h2>Reset assessment?</h2><p>This clears every safeguard response, evidence item and KPI. Your local assessment changes will be lost.</p><div class="modal-actions"><button class="button secondary" data-close-modal>Cancel</button><button class="button danger" id="confirmReset">Reset assessment</button></div></div>
+  </div>
+
+  <script src="assessment-data.js"></script>
+  <script src="excel-io.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
